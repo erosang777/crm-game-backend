@@ -1,0 +1,277 @@
+-- Sample Members Data
+-- This file contains sample member data for testing the CRM system
+-- Run this after creating the schema: mysql -u root -p crm_game < scripts/sample_members.sql
+USE crm_game;
+
+-- Insert sample members with various statuses
+INSERT INTO
+    members (
+        id,
+        phone,
+        last_deposit_date,
+        last_deposit_amount,
+        status,
+        badge,
+        total_deposit_last_month
+    )
+VALUES
+    -- Churn Risk Members (Priority for follow-up)
+    (
+        'GAME001',
+        '6281234567890',
+        '2024-10-15',
+        500000,
+        'churn_risk',
+        'premium',
+        1500000
+    ),
+    (
+        'GAME002',
+        '6281234567891',
+        '2024-10-20',
+        250000,
+        'churn_risk',
+        'reguler',
+        750000
+    ),
+    (
+        'GAME003',
+        '6281234567892',
+        '2024-10-18',
+        1000000,
+        'churn_risk',
+        'vip',
+        3000000
+    ),
+    (
+        'GAME004',
+        '6281234567893',
+        '2024-10-25',
+        150000,
+        'churn_risk',
+        'reguler',
+        450000
+    ),
+    (
+        'GAME005',
+        '6281234567894',
+        '2024-10-22',
+        750000,
+        'churn_risk',
+        'premium',
+        2250000
+    ),
+    -- Inactive Members (Also need follow-up)
+    (
+        'GAME006',
+        '6281234567895',
+        '2024-09-30',
+        200000,
+        'inactive',
+        'berisiko',
+        600000
+    ),
+    (
+        'GAME007',
+        '6281234567896',
+        '2024-09-25',
+        100000,
+        'inactive',
+        'berisiko',
+        300000
+    ),
+    (
+        'GAME008',
+        '6281234567897',
+        '2024-09-20',
+        300000,
+        'inactive',
+        'reguler',
+        900000
+    ),
+    (
+        'GAME009',
+        '6281234567898',
+        '2024-09-15',
+        150000,
+        'inactive',
+        'berisiko',
+        450000
+    ),
+    (
+        'GAME010',
+        '6281234567899',
+        '2024-09-10',
+        500000,
+        'inactive',
+        'premium',
+        1500000
+    ),
+    -- Active Members (Doing well)
+    (
+        'GAME011',
+        '6281234567800',
+        '2024-11-05',
+        800000,
+        'active',
+        'vip',
+        4000000
+    ),
+    (
+        'GAME012',
+        '6281234567801',
+        '2024-11-06',
+        300000,
+        'active',
+        'premium',
+        1800000
+    ),
+    (
+        'GAME013',
+        '6281234567802',
+        '2024-11-07',
+        500000,
+        'active',
+        'reguler',
+        1000000
+    ),
+    (
+        'GAME014',
+        '6281234567803',
+        '2024-11-06',
+        250000,
+        'active',
+        'reguler',
+        750000
+    ),
+    (
+        'GAME015',
+        '6281234567804',
+        '2024-11-05',
+        1200000,
+        'active',
+        'vip',
+        5000000
+    ),
+    -- New Members (Just joined)
+    (
+        'GAME016',
+        '6281234567805',
+        NULL,
+        NULL,
+        'new',
+        'berisiko',
+        0
+    ),
+    (
+        'GAME017',
+        '6281234567806',
+        NULL,
+        NULL,
+        'new',
+        'berisiko',
+        0
+    ),
+    (
+        'GAME018',
+        '6281234567807',
+        '2024-11-07',
+        100000,
+        'new',
+        'reguler',
+        100000
+    ),
+    (
+        'GAME019',
+        '6281234567808',
+        '2024-11-06',
+        200000,
+        'new',
+        'reguler',
+        200000
+    ),
+    (
+        'GAME020',
+        '6281234567809',
+        NULL,
+        NULL,
+        'new',
+        'berisiko',
+        0
+    );
+
+-- Additional churn_risk and inactive members for testing
+INSERT INTO
+    members (
+        id,
+        phone,
+        last_deposit_date,
+        last_deposit_amount,
+        status,
+        badge,
+        total_deposit_last_month
+    )
+VALUES
+    (
+        'GAME021',
+        '6281234567810',
+        '2024-10-10',
+        350000,
+        'churn_risk',
+        'reguler',
+        1050000
+    ),
+    (
+        'GAME022',
+        '6281234567811',
+        '2024-10-12',
+        600000,
+        'churn_risk',
+        'premium',
+        1800000
+    ),
+    (
+        'GAME023',
+        '6281234567812',
+        '2024-10-08',
+        400000,
+        'churn_risk',
+        'reguler',
+        1200000
+    ),
+    (
+        'GAME024',
+        '6281234567813',
+        '2024-09-28',
+        250000,
+        'inactive',
+        'berisiko',
+        750000
+    ),
+    (
+        'GAME025',
+        '6281234567814',
+        '2024-09-22',
+        180000,
+        'inactive',
+        'berisiko',
+        540000
+    );
+
+SELECT
+    'Sample members inserted successfully!' AS Result;
+
+SELECT
+    COUNT(*) AS TotalMembers
+FROM
+    members;
+
+SELECT
+    status,
+    COUNT(*) AS Count
+FROM
+    members
+GROUP BY
+    status
+ORDER BY
+    status;
